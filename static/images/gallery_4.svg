@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 320" width="100%" height="100%">
+  <rect width="500" height="320" rx="8" fill="#0f172a"/>
+  <rect x="30" y="30" width="440" height="260" rx="8" fill="#1e293b" stroke="#3b82f6" stroke-width="2"/>
+  <text x="250" y="80" fill="#60a5fa" font-family="sans-serif" font-weight="bold" font-size="20" text-anchor="middle">DATABASE CLASSROOM SEMINAR</text>
+  <text x="250" y="140" fill="#cbd5e1" font-family="sans-serif" font-size="14" text-anchor="middle">Subject: Relational Schema Mapping &amp; Normalization</text>
+  <text x="250" y="180" fill="#93c5fd" font-family="sans-serif" font-size="13" text-anchor="middle">Whiteboard Lecture &amp; ER Diagram Demo</text>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="100%" height="100%">
+  <defs>
+    <linearGradient id="code-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050816"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="360" rx="12" fill="url(#code-bg)"/>
+
+  <!-- Code Editor Window -->
+  <rect x="30" y="30" width="540" height="300" rx="8" fill="#1e293b" stroke="rgba(255,255,255,0.1)"/>
+  
+  <!-- Window Header Buttons -->
+  <circle cx="55" cy="50" r="6" fill="#ef4444"/>
+  <circle cx="75" cy="50" r="6" fill="#eab308"/>
+  <circle cx="95" cy="50" r="6" fill="#22c55e"/>
+  <text x="300" y="55" fill="#94a3b8" font-family="sans-serif" font-size="12" text-anchor="middle">c_memory_bench.c - GCC 13.2</text>
+
+  <!-- C Code Syntax Highlighted -->
+  <text x="50" y="95" fill="#f472b6" font-family="monospace" font-size="13">#include &lt;stdio.h&gt;</text>
+  <text x="50" y="120" fill="#f472b6" font-family="monospace" font-size="13">#include &lt;stdlib.h&gt;</text>
+
+  <text x="50" y="155" fill="#60a5fa" font-family="monospace" font-size="13">int <tspan fill="#f8fafc">main() {</tspan></text>
+  <text x="70" y="180" fill="#cbd5e1" font-family="monospace" font-size="13">int *ptr = (int*) malloc(sizeof(int) * 5);</text>
+  <text x="70" y="205" fill="#cbd5e1" font-family="monospace" font-size="13">*ptr = <tspan fill="#fbbf24">2026</tspan>;</text>
+  <text x="70" y="230" fill="#cbd5e1" font-family="monospace" font-size="13">printf(<tspan fill="#34d399">"Memory Address: %p | Value: %d\n"</tspan>, ptr, *ptr);</text>
+  <text x="70" y="255" fill="#cbd5e1" font-family="monospace" font-size="13">free(ptr);</text>
+  <text x="70" y="280" fill="#f472b6" font-family="monospace" font-size="13">return <tspan fill="#fbbf24">0</tspan>;</text>
+  <text x="50" y="305" fill="#f8fafc" font-family="monospace" font-size="13">}</text>
+</svg>

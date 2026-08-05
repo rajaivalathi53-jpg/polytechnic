@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="100%" height="100%">
+  <defs>
+    <linearGradient id="db-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090d16"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="table-head" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="360" rx="12" fill="url(#db-bg)"/>
+  <path d="M 0 0 L 600 360" stroke="rgba(59,130,246,0.1)" stroke-width="1"/>
+  <path d="M 600 0 L 0 360" stroke="rgba(139,92,246,0.1)" stroke-width="1"/>
+
+  <!-- Table 1: STUDENTS -->
+  <g transform="translate(40, 50)">
+    <rect width="220" height="150" rx="8" fill="#1e293b" stroke="#3b82f6" stroke-width="1.5"/>
+    <rect width="220" height="35" rx="8" fill="url(#table-head)"/>
+    <text x="110" y="23" fill="#ffffff" font-family="sans-serif" font-weight="bold" font-size="14" text-anchor="middle">TABLE: STUDENTS</text>
+    <text x="15" y="60" fill="#93c5fd" font-family="monospace" font-size="12">PK  student_id (INT)</text>
+    <text x="15" y="85" fill="#cbd5e1" font-family="monospace" font-size="12">    first_name (VARCHAR)</text>
+    <text x="15" y="110" fill="#cbd5e1" font-family="monospace" font-size="12">    department (VARCHAR)</text>
+    <text x="15" y="135" fill="#93c5fd" font-family="monospace" font-size="12">FK  course_id   (INT)</text>
+  </g>
+
+  <!-- Table 2: ENROLLMENTS -->
+  <g transform="translate(340, 160)">
+    <rect width="220" height="150" rx="8" fill="#1e293b" stroke="#ec4899" stroke-width="1.5"/>
+    <rect width="220" height="35" rx="8" fill="url(#table-head)"/>
+    <text x="110" y="23" fill="#ffffff" font-family="sans-serif" font-weight="bold" font-size="14" text-anchor="middle">TABLE: MARKS</text>
+    <text x="15" y="60" fill="#f472b6" font-family="monospace" font-size="12">PK  mark_id    (INT)</text>
+    <text x="15" y="85" fill="#f472b6" font-family="monospace" font-size="12">FK  student_id (INT)</text>
+    <text x="15" y="110" fill="#cbd5e1" font-family="monospace" font-size="12">    rdbms_score(NUMERIC)</text>
+    <text x="15" y="135" fill="#cbd5e1" font-family="monospace" font-size="12">    c_lab_score(NUMERIC)</text>
+  </g>
+
+  <!-- Relation Connector Line -->
+  <path d="M 260 185 C 300 185, 300 235, 340 235" stroke="#f472b6" stroke-width="2.5" fill="none" stroke-dasharray="6 4"/>
+  <circle cx="260" cy="185" r="4" fill="#3b82f6"/>
+  <circle cx="340" cy="235" r="4" fill="#ec4899"/>
+</svg>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login | Polytechnic Lecturer Portfolio CMS</title>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  
+  <style>
+    .login-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 440px;
+      padding: 2.5rem;
+      border-radius: var(--radius-lg);
+      text-align: center;
+    }
+    .login-logo {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 1.5rem auto;
+      border-radius: 18px;
+      background: var(--gradient-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.8rem;
+      box-shadow: 0 0 25px rgba(139, 92, 246, 0.5);
+    }
+    .alert-flash {
+      padding: 0.85rem 1.2rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+      text-align: left;
+    }
+    .alert-danger {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: #f87171;
+    }
+    .alert-info {
+      background: rgba(59, 130, 246, 0.15);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      color: #60a5fa;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="particle-canvas"></canvas>
+  <div class="mouse-spotlight"></div>
+
+  <div class="login-wrapper">
+    <div class="glass-card login-card">
+      <div class="login-logo">
+        <i class="fas fa-user-shield"></i>
+      </div>
+
+      <h2 style="font-family: var(--font-heading); font-size: 1.8rem; margin-bottom: 0.4rem;">
+        Admin Portal
+      </h2>
+      <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 2rem;">
+        Log in to manage portfolio content, resume, & contact messages.
+      </p>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, msg in messages %}
+            <div class="alert-flash alert-{{ category if category != 'warning' else 'info' }}">
+              <i class="fas fa-info-circle"></i> {{ msg }}
+            </div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      <form action="{{ url_for('auth.login') }}" method="POST">
+        <div class="form-group" style="text-align: left;">
+          <label style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.4rem; display: block;">Username</label>
+          <input type="text" name="username" class="form-control" placeholder="Enter admin username" required autofocus>
+        </div>
+
+        <div class="form-group" style="text-align: left;">
+          <label style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.4rem; display: block;">Password</label>
+          <input type="password" name="password" class="form-control" placeholder="Enter password" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+          <i class="fas fa-sign-in-alt"></i> Sign In to CMS
+        </button>
+      </form>
+
+      <div style="margin-top: 2rem;">
+        <a href="{{ url_for('main.index') }}" style="color: var(--text-secondary); font-size: 0.85rem; text-decoration: none;">
+          <i class="fas fa-arrow-left"></i> Back to Public Portfolio
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

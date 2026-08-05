@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin CMS Dashboard | Polytechnic Lecturer Portfolio</title>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  
+  <style>
+    .admin-wrapper {
+      padding: 6rem 0 3rem 0;
+    }
+    .admin-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+    .admin-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+    .stat-card {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+    .stat-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      background: var(--gradient-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.3rem;
+    }
+    .admin-tabs {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid var(--glass-border);
+      padding-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 0.6rem 1.2rem;
+      border-radius: var(--radius-sm);
+      background: var(--glass-card);
+      border: 1px solid var(--glass-border);
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--gradient-primary);
+      color: white;
+      border-color: transparent;
+    }
+    .tab-content {
+      display: none;
+    }
+    .tab-content.active {
+      display: block;
+    }
+    .table-glass {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+    .table-glass th, .table-glass td {
+      padding: 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--glass-border);
+    }
+    .table-glass th {
+      color: #60a5fa;
+      font-family: var(--font-heading);
+    }
+    .badge-unread {
+      background: #ef4444;
+      color: white;
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--radius-full);
+      font-size: 0.75rem;
+    }
+    .badge-read {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-muted);
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--radius-full);
+      font-size: 0.75rem;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="particle-canvas"></canvas>
+  <div class="mouse-spotlight"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar scrolled">
+    <div class="container nav-container">
+      <a href="{{ url_for('admin.dashboard') }}" class="nav-logo">
+        <div class="logo-badge"><i class="fas fa-shield-alt"></i></div>
+        <div class="logo-text">Admin <span>CMS</span></div>
+      </a>
+
+      <div style="display: flex; gap: 1rem; align-items: center;">
+        <a href="{{ url_for('main.index') }}" class="btn btn-glass" target="_blank">
+          <i class="fas fa-external-link-alt"></i> View Public Site
+        </a>
+        <a href="{{ url_for('auth.logout') }}" class="btn btn-primary">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="admin-wrapper">
+    <div class="container">
+
+      <!-- Flashes -->
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, msg in messages %}
+            <div style="padding: 1rem 1.5rem; border-radius: var(--radius-sm); margin-bottom: 1.5rem; background: rgba(59, 130, 246, 0.2); border: 1px solid #60a5fa; color: white;">
+              <i class="fas fa-check-circle"></i> {{ msg }}
+            </div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      <!-- Overview Stats -->
+      <div class="admin-stats-grid">
+        <div class="glass-card stat-card">
+          <div class="stat-icon"><i class="fas fa-envelope"></i></div>
+          <div>
+            <div style="font-size: 1.6rem; font-weight: 800;">{{ total_messages }}</div>
+            <div style="color: var(--text-secondary); font-size: 0.85rem;">Total Messages</div>
+          </div>
+        </div>
+
+        <div class="glass-card stat-card">
+          <div class="stat-icon" style="background: linear-gradient(135deg, #ef4444, #f97316);"><i class="fas fa-exclamation-circle"></i></div>
+          <div>
+            <div style="font-size: 1.6rem; font-weight: 800;">{{ unread_messages }}</div>
+            <div style="color: var(--text-secondary); font-size: 0.85rem;">Unread Messages</div>
+          </div>
+        </div>
+
+        <div class="glass-card stat-card">
+          <div class="stat-icon"><i class="fas fa-code"></i></div>
+          <div>
+            <div style="font-size: 1.6rem; font-weight: 800;">{{ skills|length }}</div>
+            <div style="color: var(--text-secondary); font-size: 0.85rem;">Skills Configured</div>
+          </div>
+        </div>
+
+        <div class="glass-card stat-card">
+          <div class="stat-icon"><i class="fas fa-images"></i></div>
+          <div>
+            <div style="font-size: 1.6rem; font-weight: 800;">{{ gallery_items|length }}</div>
+            <div style="color: var(--text-secondary); font-size: 0.85rem;">Gallery Media</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="admin-tabs">
+        <button class="tab-btn active" onclick="openTab('tab-profile')"><i class="fas fa-user-edit"></i> Profile & Resume</button>
+        <button class="tab-btn" onclick="openTab('tab-messages')"><i class="fas fa-inbox"></i> Messages ({{ unread_messages }})</button>
+        <button class="tab-btn" onclick="openTab('tab-skills')"><i class="fas fa-laptop-code"></i> Skills</button>
+        <button class="tab-btn" onclick="openTab('tab-experience')"><i class="fas fa-briefcase"></i> Experience</button>
+        <button class="tab-btn" onclick="openTab('tab-projects')"><i class="fas fa-folder-open"></i> Projects</button>
+        <button class="tab-btn" onclick="openTab('tab-gallery')"><i class="fas fa-photo-video"></i> Gallery & Certs</button>
+      </div>
+
+      <!-- Tab 1: Profile & Settings -->
+      <div id="tab-profile" class="tab-content active">
+        <div class="glass-card">
+          <h3 style="font-family: var(--font-heading); margin-bottom: 1.5rem; color: #60a5fa;">
+            <i class="fas fa-id-card"></i> Edit Profile Info & Upload Resume
+          </h3>
+
+          <form action="{{ url_for('admin.update_settings') }}" method="POST" enctype="multipart/form-data">
+            <div class="form-group">
+              <label style="color: var(--text-secondary); display:block; margin-bottom:0.4rem;">Lecturer Full Name</label>
+              <input type="text" name="lecturer_name" class="form-control" value="{{ lecturer_name }}" required>
+            </div>
+
+            <div class="form-group">
+              <label style="color: var(--text-secondary); display:block; margin-bottom:0.4rem;">College / Institution</label>
+              <input type="text" name="college_name" class="form-control" value="{{ college_name }}" required>
+            </div>
+
+            <div class="form-group">
+              <label style="color: var(--text-secondary); display:block; margin-bottom:0.4rem;">About Section Biography</label>
+              <textarea name="about_text" class="form-control" rows="4" required>{{ about_text }}</textarea>
+            </div>
+
+            <div class="form-group">
+              <label style="color: var(--text-secondary); display:block; margin-bottom:0.4rem;">Upload Profile Photo (JPG, PNG, WebP)</label>
+              <input type="file" name="profile_photo" class="form-control" accept="image/*">
+              {% if profile_photo %}
+                <div style="margin-top: 0.5rem; color: var(--text-muted); font-size: 0.85rem;">Current Photo: {{ profile_photo }}</div>
+              {% endif %}
+            </div>
+
+            <div class="form-group">
+              <label style="color: var(--text-secondary); display:block; margin-bottom:0.4rem;">Upload PDF Resume</label>
+              <input type="file" name="resume_pdf" class="form-control" accept=".pdf">
+              {% if resume_url %}
+                <div style="margin-top: 0.5rem; color: var(--text-muted); font-size: 0.85rem;">Current Resume Link: {{ resume_url }}</div>
+              {% endif %}
+            </div>
+
+            <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save Profile Settings</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Tab 2: Messages -->
+      <div id="tab-messages" class="tab-content">
+        <div class="glass-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+            <h3 style="font-family: var(--font-heading); color: #60a5fa;"><i class="fas fa-envelope"></i> Contact Messages</h3>
+            <input type="text" id="msg-search" class="form-control" placeholder="Search by name or email..." style="max-width: 250px;" onkeyup="filterMessages()">
+          </div>
+
+          <div style="overflow-x: auto;">
+            <table class="table-glass" id="messages-table">
+              <thead>
+                <tr>
+                  <th>Status</th>
+                  <th>Date</th>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Subject</th>
+                  <th>Message</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for msg in contact_messages %}
+                  <tr id="msg-row-{{ msg.id }}">
+                    <td>
+                      {% if not msg.is_read %}
+                        <span class="badge-unread" id="badge-{{ msg.id }}">UNREAD</span>
+                      {% else %}
+                        <span class="badge-read" id="badge-{{ msg.id }}">READ</span>
+                      {% endif %}
+                    </td>
+                    <td style="font-size: 0.85rem; color: var(--text-muted);">{{ msg.created_at.strftime('%b %d, %Y') }}</td>
+                    <td style="font-weight: 600;">{{ msg.name }}</td>
+                    <td style="color: #60a5fa;">{{ msg.email }}</td>
+                    <td>{{ msg.subject }}</td>
+                    <td style="max-width: 250px; font-size: 0.9rem;">{{ msg.message }}</td>
+                    <td>
+                      <button onclick="toggleRead({{ msg.id }})" class="btn btn-glass" style="padding: 0.3rem 0.7rem; font-size: 0.8rem;">Read</button>
+                      <form action="{{ url_for('admin.delete_message', id=msg.id) }}" method="POST" style="display:inline;">
+                        <button type="submit" class="btn btn-glass" style="padding: 0.3rem 0.7rem; font-size: 0.8rem; color: #ef4444;" onclick="return confirm('Delete message?')"><i class="fas fa-trash"></i></button>
+                      </form>
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: Skills -->
+      <div id="tab-skills" class="tab-content">
+        <div class="glass-card" style="margin-bottom: 2rem;">
+          <h3 style="font-family: var(--font-heading); margin-bottom: 1rem; color: #60a5fa;"><i class="fas fa-plus-circle"></i> Add New Skill</h3>
+          <form action="{{ url_for('admin.add_skill') }}" method="POST" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)) gap: 1rem;">
+            <input type="text" name="name" class="form-control" placeholder="Skill Name (e.g. SQL Normalization)" required>
+            <select name="category" class="form-control" required>
+              <option value="Programming">Programming</option>
+              <option value="Database">Database</option>
+              <option value="Teaching">Teaching</option>
+              <option value="Soft Skills">Soft Skills</option>
+            </select>
+            <input type="number" name="percentage" class="form-control" placeholder="Proficiency % (1-100)" min="10" max="100" value="85" required>
+            <button type="submit" class="btn btn-primary" style="height: 48px;"><i class="fas fa-plus"></i> Add Skill</button>
+          </form>
+        </div>
+
+        <div class="glass-card">
+          <h3 style="font-family: var(--font-heading); margin-bottom: 1rem;">Configured Skills</h3>
+          <table class="table-glass">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Skill Name</th>
+                <th>Proficiency</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for skill in skills %}
+                <tr>
+                  <td>{{ skill.category }}</td>
+                  <td style="font-weight: 600;">{{ skill.name }}</td>
+                  <td>{{ skill.percentage }}%</td>
+                  <td>
+                    <form action="{{ url_for('admin.delete_skill', id=skill.id) }}" method="POST">
+                      <button type="submit" class="btn btn-glass" style="color:#ef4444; padding:0.3rem 0.7rem;"><i class="fas fa-trash"></i> Delete</button>
+                    </form>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 4: Experience -->
+      <div id="tab-experience" class="tab-content">
+        <div class="glass-card" style="margin-bottom: 2rem;">
+          <h3 style="font-family: var(--font-heading); margin-bottom: 1rem; color: #60a5fa;"><i class="fas fa-plus-circle"></i> Add Teaching Experience</h3>
+          <form action="{{ url_for('admin.add_experience') }}" method="POST">
+            <div class="form-group">
+              <input type="text" name="role" class="form-control" placeholder="Role (e.g. Senior Lecturer)" required>
+            </div>
+            <div class="form-group">
+              <input type="text" name="institution" class="form-control" placeholder="Institution Name (e.g. SCAD Polytechnic College)" required>
+            </div>
+            <div class="form-group" style="display:grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+              <input type="text" name="start_date" class="form-control" placeholder="Start Year (e.g. 2018)" required>
+              <input type="text" name="end_date" class="form-control" placeholder="End Year (or Present)" value="Present" required>
+            </div>
+            <div class="form-group">
+              <textarea name="description" class="form-control" placeholder="Role description & key achievements..." required></textarea>
+            </div>
+            <div class="form-group">
+              <input type="text" name="subjects" class="form-control" placeholder="Key Subjects Taught (e.g. RDBMS, C Programming)">
+            </div>
+            <button type="submit" class="btn btn-primary"><i class="fas fa-plus"></i> Add Experience</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Tab 5: Projects -->
+      <div id="tab-projects" class="tab-content">
+        <div class="glass-card" style="margin-bottom: 2rem;">
+          <h3 style="font-family: var(--font-heading); margin-bottom: 1rem; color: #60a5fa;"><i class="fas fa-plus-circle"></i> Add Academic Project</h3>
+          <form action="{{ url_for('admin.add_project') }}" method="POST" enctype="multipart/form-data">
+            <div class="form-group">
+              <input type="text" name="title" class="form-control" placeholder="Project Title" required>
+            </div>
+            <div class="form-group">
+              <input type="text" name="category" class="form-control" placeholder="Category (e.g. Database, C Language)" required>
+            </div>
+            <div class="form-group">
+              <textarea name="description" class="form-control" placeholder="Project details..." required></textarea>
+            </div>
+            <div class="form-group">
+              <input type="text" name="tech_stack" class="form-control" placeholder="Tech Stack (e.g. C Language, Oracle SQL)" required>
+            </div>
+            <div class="form-group">
+              <label style="color:var(--text-secondary);">Project Preview Image</label>
+              <input type="file" name="project_file" class="form-control" accept="image/*">
+            </div>
+            <button type="submit" class="btn btn-primary"><i class="fas fa-plus"></i> Add Project</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Tab 6: Gallery & Certificates -->
+      <div id="tab-gallery" class="tab-content">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+          <div class="glass-card">
+            <h3 style="font-family: var(--font-heading); margin-bottom: 1rem; color: #60a5fa;"><i class="fas fa-upload"></i> Upload Gallery Image</h3>
+            <form action="{{ url_for('admin.add_gallery') }}" method="POST" enctype="multipart/form-data">
+              <div class="form-group">
+                <input type="text" name="title" class="form-control" placeholder="Title" required>
+              </div>
+              <div class="form-group">
+                <select name="category" class="form-control">
+                  <option value="Labs">Labs</option>
+                  <option value="Classroom">Classroom</option>
+                  <option value="Events">Events</option>
+                  <option value="Workshops">Workshops</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <input type="file" name="image_file" class="form-control" accept="image/*">
+              </div>
+              <button type="submit" class="btn btn-primary"><i class="fas fa-upload"></i> Upload Image</button>
+            </form>
+          </div>
+
+          <div class="glass-card">
+            <h3 style="font-family: var(--font-heading); margin-bottom: 1rem; color: #60a5fa;"><i class="fas fa-award"></i> Upload Certificate</h3>
+            <form action="{{ url_for('admin.add_certificate') }}" method="POST" enctype="multipart/form-data">
+              <div class="form-group">
+                <input type="text" name="title" class="form-control" placeholder="Certificate Title" required>
+              </div>
+              <div class="form-group">
+                <input type="text" name="issuer" class="form-control" placeholder="Issuer Organization" required>
+              </div>
+              <div class="form-group">
+                <input type="text" name="issue_date" class="form-control" placeholder="Issue Date / Year" required>
+              </div>
+              <div class="form-group">
+                <input type="file" name="certificate_file" class="form-control" accept="image/*">
+              </div>
+              <button type="submit" class="btn btn-primary"><i class="fas fa-upload"></i> Upload Certificate</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    function openTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      
+      document.getElementById(tabId).classList.add('active');
+      event.currentTarget.classList.add('active');
+    }
+
+    async function toggleRead(msgId) {
+      try {
+        const res = await fetch(`/admin/messages/read/${msgId}`, { method: 'POST' });
+        const data = await res.json();
+        if (data.success) {
+          const badge = document.getElementById(`badge-${msgId}`);
+          if (data.is_read) {
+            badge.className = 'badge-read';
+            badge.textContent = 'READ';
+          } else {
+            badge.className = 'badge-unread';
+            badge.textContent = 'UNREAD';
+          }
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    function filterMessages() {
+      const input = document.getElementById('msg-search').value.toLowerCase();
+      const rows = document.querySelectorAll('#messages-table tbody tr');
+      rows.forEach(row => {
+        const text = row.innerText.toLowerCase();
+        row.style.display = text.includes(input) ? '' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
