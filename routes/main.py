@@ -17,7 +17,7 @@ def index():
     
     # Settings
     profile_photo = SystemSetting.get_val('profile_photo', '')
-    resume_url = SystemSetting.get_val('resume_url', '#')
+    resume_url = SystemSetting.get_val('resume_url', 'Venish.pdf')
     about_text = SystemSetting.get_val('about_text', 'Experienced Polytechnic Lecturer at SCAD Polytechnic College specializing in RDBMS & C Programming.')
     lecturer_name = SystemSetting.get_val('lecturer_name', 'Polytechnic Lecturer')
     college_name = SystemSetting.get_val('college_name', 'SCAD Polytechnic College')
